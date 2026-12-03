@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark" style="color-scheme: dark">
 
 <head>
   <meta charset="utf-8" />
@@ -12,8 +12,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://gagandev.in/projects/nabtt/" />
 
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c0f14" />
+  <meta name="theme-color" content="#0c0f14" />
 
   <!-- Link previews (social cards, chat apps) -->
   <meta property="og:type" content="article" />
@@ -66,7 +65,7 @@
 
   <!-- Same pre-paint setup as the home page: JavaScript marker, saved theme, hero reveal, iOS press styles -->
   <script>
-    (function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t === "dark") { d.classList.add("dark"); d.style.colorScheme = "dark" } } catch (e) { } try { if (sessionStorage.getItem("hero-seen")) d.classList.add("hero-seen") } catch (e) { } document.addEventListener("touchstart", function () { }, { passive: true }) })();
+    (function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t === "light") { d.classList.remove("dark"); d.style.colorScheme = "light"; document.querySelector('meta[name="theme-color"]').content = "#ffffff" } } catch (e) { } try { if (sessionStorage.getItem("hero-seen")) d.classList.add("hero-seen") } catch (e) { } document.addEventListener("touchstart", function () { }, { passive: true }) })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -230,7 +229,7 @@
           <svg class="icon" aria-hidden="true"><use href="#i-menu" /></svg>
         </button>
 
-        <button type="button" class="icon-button theme-toggle glass-panel" aria-label="Switch to dark mode"
+        <button type="button" class="icon-button theme-toggle glass-panel" aria-label="Switch to light mode"
           data-theme-toggle>
           <span class="theme-toggle-icon theme-toggle-moon">
             <svg class="icon" aria-hidden="true"><use href="#i-moon" /></svg>

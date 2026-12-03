@@ -2151,45 +2151,6 @@ html.hero-seen .hero-highlight {
   color: var(--success);
 }
 
-/* Diagonal corner ribbon: clips itself to the card's corner */
-.status-ribbon {
-  position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 2;
-  height: 8rem;
-  width: 8rem;
-  overflow: hidden;
-  border-top-right-radius: inherit;
-  pointer-events: none;
-}
-
-.status-ribbon > span {
-  position: absolute;
-  top: 2.5rem;
-  right: -1.875rem;
-  width: 10rem;
-  rotate: 45deg;
-  background: var(--accent);
-  padding-block: 0.25rem;
-  text-align: center;
-  font-size: 0.6rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: #171717;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-}
-
-/* Stand-in for a name that is not public yet */
-.blurred-placeholder {
-  display: inline-block;
-  opacity: 0.7;
-  filter: blur(5px);
-  user-select: none;
-  pointer-events: none;
-}
-
 /* With room to spare the icon sits beside the details */
 @media (min-width: 640px) {
   .app-card-body {
@@ -2323,15 +2284,20 @@ html.hero-seen .hero-highlight {
   object-position: top;
 }
 
-.phone-app-soon {
+.phone-app-game {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 0.875rem;
-  background: radial-gradient(120% 80% at 50% 20%, #ffa24d 0%, #fc8019 45%, #b9530a 100%);
+  /* Top and bottom of the game's own sky, so the crop blends in */
+  background: linear-gradient(#fbdcae, #f4c28d);
   text-align: center;
-  color: #fff;
+  color: #5a2e16;
+}
+
+.phone-app-game > .phone-app-shot {
+  height: auto;
 }
 
 .phone-app-icon {
@@ -2346,12 +2312,12 @@ html.hero-seen .hero-highlight {
 
 .phone-app-note {
   border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.22);
+  background: rgba(90, 46, 22, 0.12);
   padding: 0.4375rem 0.75rem 0.3125rem;
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

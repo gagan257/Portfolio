@@ -66,7 +66,7 @@
           "url": "https://gagandev.in/",
           "name": "Gagan Arora | Full Stack Software Engineer in Noida, India",
           "inLanguage": "en",
-          "dateModified": "2026-10-28",
+          "dateModified": "2026-12-03",
           "isPartOf": { "@id": "https://gagandev.in/#website" },
           "about": { "@id": "https://gagandev.in/#person" },
           "mainEntity": { "@id": "https://gagandev.in/#person" }
@@ -1693,7 +1693,7 @@
               My Mobile Apps
             </h2>
             <p class="section-lead">
-              <strong>On the side, I publish my own Android apps.</strong> Two live, one on the way.
+              <strong>On the side, I publish my own Android apps.</strong> All three are live on Google Play.
             </p>
           </div>
           <a href="https://apps.gagandev.in/" class="btn-ghost btn-sm group" target="_blank" rel="noopener">
@@ -1724,14 +1724,16 @@
                     <img src="assets/images/apps/enough-screen.png" alt="" width="780" height="1688"
                       loading="lazy" />
                   </div>
-                  <!-- Not released yet, so no screen of the app itself -->
-                  <div class="phone-app phone-app-soon" data-app-screen="upcoming">
+                  <!-- The game is landscape, so a crop of it sits inside a portrait layout -->
+                  <div class="phone-app phone-app-game" data-app-screen="sausage-toss">
                     <span class="app-icon phone-app-icon">
-                      <img src="assets/images/apps/upcoming-game.png" alt="" width="288" height="288"
+                      <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288"
                         loading="lazy" />
                     </span>
-                    <span class="blurred-placeholder phone-app-name">App name</span>
-                    <span class="phone-app-note">Coming soon</span>
+                    <span class="phone-app-name">Sausage Toss</span>
+                    <img class="phone-app-shot" src="assets/images/apps/sausage-toss-screen.webp" alt="" width="680"
+                      height="405" loading="lazy" />
+                    <span class="phone-app-note">Drop. Toss. Land.</span>
                   </div>
                 </div>
               </div>
@@ -1743,8 +1745,8 @@
               <span class="app-icon float-icon float-icon-2" data-app-float="enough">
                 <img src="assets/images/apps/enough.png" alt="" width="288" height="288" loading="lazy" />
               </span>
-              <span class="app-icon float-icon float-icon-3" data-app-float="upcoming">
-                <img src="assets/images/apps/upcoming-game.png" alt="" width="288" height="288" loading="lazy" />
+              <span class="app-icon float-icon float-icon-3" data-app-float="sausage-toss">
+                <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288" loading="lazy" />
               </span>
             </div>
             <span class="phone-shadow"></span>
@@ -1766,13 +1768,12 @@
                 </span>
                 Enough
               </button>
-              <button type="button" class="app-tab" role="tab" id="app-tab-upcoming" aria-controls="app-upcoming"
-                aria-selected="false" tabindex="-1" data-app-tab="upcoming">
+              <button type="button" class="app-tab" role="tab" id="app-tab-sausage-toss"
+                aria-controls="app-sausage-toss" aria-selected="false" tabindex="-1" data-app-tab="sausage-toss">
                 <span class="app-icon app-tab-icon">
-                  <img src="assets/images/apps/upcoming-game.png" alt="" width="288" height="288"
-                    loading="lazy" />
+                  <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288" loading="lazy" />
                 </span>
-                Coming soon
+                Sausage Toss
               </button>
             </div>
 
@@ -1837,34 +1838,31 @@
                 </div>
               </article>
 
-              <article class="glass-card app-card" id="app-upcoming" data-app-panel="upcoming">
+              <article class="glass-card app-card" id="app-sausage-toss" data-app-panel="sausage-toss">
                 <div class="glass-shine" aria-hidden="true"></div>
-                <div class="status-ribbon" aria-hidden="true"><span>Coming soon</span></div>
                 <div class="app-card-body">
                   <div class="app-icon app-tile">
-                    <img src="assets/images/apps/upcoming-game.png" alt="Upcoming game icon" width="288"
-                      height="288" loading="lazy" />
+                    <img src="assets/images/apps/sausage-toss.png" alt="Sausage Toss icon" width="288" height="288"
+                      loading="lazy" />
                   </div>
                   <p class="eyebrow eyebrow-sm">Physics game</p>
-                  <!-- The name stays hidden until launch, as on the apps site -->
-                  <h3 class="featured-title">
-                    <span class="blurred-placeholder" aria-hidden="true">App name</span>
-                    <span class="visually-hidden">Upcoming physics game</span>
-                  </h3>
+                  <h3 class="featured-title">Sausage Toss</h3>
                   <p class="card-text">
                     A one-tap physics game for Android with 50 levels. Drop a wobbly sausage from the chopsticks,
                     flick the pan to toss it and land it on everyday objects. Realistic 3D objects, offline, no account.
                   </p>
                   <div class="chip-row">
-                    <span class="chip">Coming soon</span>
+                    <span class="chip chip-live">Live on Google Play</span>
                     <span class="chip">Godot</span>
                     <span class="chip">Android</span>
                   </div>
                   <div class="app-actions">
-                    <a href="https://apps.gagandev.in/" class="btn-ghost btn-sm group" target="_blank"
-                      rel="noopener">
-                      Follow on the apps site
-                      <svg class="icon icon-sm chevron-nudge" aria-hidden="true"><use href="#i-external" /></svg>
+                    <a href="https://apps.gagandev.in/app/sausage-toss" class="btn-primary btn-sm" target="_blank"
+                      rel="noopener">View details</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.sausagetoss.app"
+                      class="btn-ghost btn-sm" target="_blank" rel="noopener noreferrer">
+                      <svg class="icon icon-sm" aria-hidden="true"><use href="#i-play-store" /></svg>
+                      Google Play
                     </a>
                   </div>
                 </div>

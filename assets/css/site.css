@@ -935,6 +935,7 @@ h3.inline-icon {
 
 .site-nav a {
   position: relative;
+  white-space: nowrap;
   padding-block: 0.5rem;
   line-height: 1;
   transition: color var(--duration-micro) ease-out;
@@ -2058,8 +2059,11 @@ html.hero-seen .hero-highlight {
   height: auto;
 }
 
+/* On the narrowest phones the grade drops below the school name instead of pushing past the edge */
 .timeline .timeline-head {
+  flex-wrap: wrap;
   align-items: center;
+  row-gap: 0.5rem;
 }
 
 .timeline .timeline-card .eyebrow {
@@ -2599,6 +2603,8 @@ html.js .app-panels > .app-card.is-active {
 .case-body {
   position: relative;
   display: grid;
+  /* Lets the card shrink to the narrowest phones (an auto column would not go below its content) */
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
   padding: 1.5rem;
 }
@@ -4172,7 +4178,402 @@ a.contact-option:active {
   }
 }
 
-/* Footer */
+/* Hire Me: two engagement cards, then benefits and the process */
+.hire-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.hire-card .card-body {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/* The freelance card leads, with an accent edge */
+.hire-card-featured {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.hire-card-head {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hire-card .card-title {
+  margin-top: 1.25rem;
+}
+
+.hire-card .card-text {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.hire-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.5rem;
+  margin-top: 0.75rem;
+  color: var(--muted);
+}
+
+.hire-price-from,
+.hire-price-unit {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+/* "Fixed price" reads as the first of the two options, a step below the hourly figure */
+.hire-price-alt {
+  font-size: 1.625rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--foreground);
+}
+
+.hire-price-rate {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+
+.hire-price-or {
+  padding-right: 0.25rem;
+  font-size: 0.9375rem;
+  font-style: italic;
+}
+
+.hire-price-amount {
+  font-size: 3.25rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--foreground);
+}
+
+.check-list {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--foreground);
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.check-list .icon {
+  margin-top: 0.15em;
+  flex-shrink: 0;
+  color: var(--success);
+}
+
+/* Buttons keep to the card's bottom edge so both cards line up */
+.hire-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.hire-subtitle {
+  margin-top: 3rem;
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--heading);
+}
+
+.benefit-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.benefit-card {
+  padding: 1.5rem;
+}
+
+.benefit-title {
+  margin-top: 1rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--heading);
+}
+
+.benefit-text {
+  margin-top: 0.375rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* How it works: a road drawn by site.js, passing behind the step numbers */
+.hire-road {
+  position: relative;
+}
+
+.hire-road-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hire-road-svg path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hire-road-track {
+  stroke: color-mix(in srgb, var(--heading) 14%, transparent);
+  stroke-width: 12;
+}
+
+/* The dashed centre line of the road */
+.hire-road-lane {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 7 9;
+}
+
+/* The mask draws the road from start to end; until then it hides it */
+.hire-road-reveal {
+  stroke: #fff;
+  stroke-width: 16;
+  stroke-dasharray: var(--road-length, 0) 1000000;
+  stroke-dashoffset: var(--road-length, 0);
+}
+
+.hire-road.is-drawn .hire-road-reveal {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset var(--road-ms) linear;
+}
+
+/* A light that travels the road as it is drawn, then fades out where it ends */
+.hire-road-head {
+  display: none;
+}
+
+@supports (offset-path: path("M 0 0")) {
+  .hire-road-head {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: block;
+    height: 0.75rem;
+    width: 0.75rem;
+    border-radius: 9999px;
+    background: var(--accent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent), 0 0 18px var(--accent);
+    opacity: 0;
+    offset-rotate: 0deg;
+    pointer-events: none;
+  }
+
+  .hire-road.is-drawn:not(.no-motion) .hire-road-head {
+    animation: hire-road-head var(--road-ms) linear forwards;
+  }
+}
+
+@keyframes hire-road-head {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+
+  6%,
+  92% {
+    opacity: 1;
+  }
+
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.hire-steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2.25rem;
+}
+
+/* Phone: number on the left, the road running down through the numbers */
+.hire-step {
+  display: grid;
+  align-content: start;
+  grid-template-columns: 3rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+/* Each step rises in as the road reaches it (site.js sets the delay) */
+.hire-road.is-pending .hire-step {
+  opacity: 0;
+  translate: 0 0.75rem;
+}
+
+.hire-road.is-drawn .hire-step {
+  opacity: 1;
+  translate: none;
+  transition:
+    opacity 420ms var(--ease-out-quart) var(--step-delay, 0ms),
+    translate 420ms var(--ease-out-quart) var(--step-delay, 0ms);
+}
+
+.hire-road.no-motion .hire-road-reveal,
+.hire-road.no-motion .hire-step {
+  transition: none;
+}
+
+.hire-step-number {
+  position: relative;
+  display: grid;
+  height: 3rem;
+  width: 3rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  /* Opaque, so the road passes behind the number */
+  background: var(--surface);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 10%, transparent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+/* Yellow text is too faint on white, so the light theme numbers use the heading colour */
+html:not(.dark) .hire-step-number {
+  color: var(--heading);
+}
+
+.hire-step-body {
+  padding-top: 0.625rem;
+}
+
+.hire-step-body .benefit-title {
+  margin-top: 0;
+}
+
+
+@media (min-width: 640px) {
+  .benefit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .hire-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Seven rows per card (head, title, price, text, list, tags, buttons), shared so both cards line up */
+  @supports (grid-template-rows: subgrid) {
+    .hire-grid {
+      row-gap: 0;
+    }
+
+    .hire-card,
+    .hire-card .card-body {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+
+    .hire-card .card-body {
+      align-items: start;
+    }
+
+    /* Buttons always take the last row, so they line up even if one card has fewer parts */
+    .hire-card .hire-actions {
+      grid-row: -2 / -1;
+      align-self: end;
+    }
+  }
+
+  .benefit-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Wide: two rows; 03 sits under 02 and 04 under 01, so the road snakes back */
+  .hire-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.5rem 3rem;
+    /* Room on the right for the road's turn */
+    padding-right: 3.5rem;
+  }
+
+  .hire-step {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hire-step:nth-child(3) {
+    grid-area: 2 / 2;
+  }
+
+  .hire-step:nth-child(4) {
+    grid-area: 2 / 1;
+  }
+
+  .hire-step-body {
+    max-width: 26rem;
+    padding-top: 1.25rem;
+  }
+}
+
+/* Closing statement, at the top of the footer */
+.closing {
+  padding-top: 4rem;
+  padding-bottom: 2.5rem;
+}
+
+.closing-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.closing-title {
+  margin-top: 1.25rem;
+  font-size: clamp(3.5rem, 13vw, 8.5rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--heading);
+}
+
+.closing-dot {
+  color: var(--accent);
+}
+
+.closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* Footer *//* Footer */
 .site-footer {
   margin-top: auto;
   border-top: 1px solid var(--border-subtle);
@@ -4188,13 +4589,13 @@ a.contact-option:active {
   color: var(--muted);
 }
 
-.site-footer a {
+.site-footer-inner a {
   font-weight: 600;
   color: var(--heading);
   transition: color var(--duration-micro) ease-out;
 }
 
-.site-footer a:hover {
+.site-footer-inner a:hover {
   color: var(--foreground);
 }
 

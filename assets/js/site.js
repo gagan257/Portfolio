@@ -33,12 +33,23 @@
     );
   }
 
+  /** reCAPTCHA can't change theme once drawn, so it is drawn again (which unticks it). */
+  function updateCaptchaTheme() {
+    const box = document.querySelector(".g-recaptcha");
+    if (!box || box.dataset.theme === currentTheme()) return;
+    const next = box.cloneNode(false);
+    next.dataset.theme = currentTheme();
+    box.replaceWith(next);
+    window.grecaptcha?.render?.(next, { sitekey: next.dataset.sitekey, theme: next.dataset.theme });
+  }
+
   function applyTheme(theme) {
     const update = () => {
       root.classList.toggle("dark", theme === "dark");
       root.style.colorScheme = theme;
       document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "dark" ? "#0c0f14" : "#ffffff");
       updateThemeToggleLabel();
+      updateCaptchaTheme();
     };
 
     if (reducedMotion.matches) {
@@ -700,6 +711,105 @@
         { threshold: 0.15 },
       );
       chipObserver.observe(skillList);
+    }
+  }
+
+  /* ----------------------------------------------------- Hire: the road */
+
+  /** How long the road takes to draw from 01 to 04. */
+  const ROAD_DRAW_MS = 2600;
+
+  /** Radius of the road's corners, in pixels. */
+  const ROAD_RADIUS = 28;
+
+  const road = document.querySelector("[data-hire-road]");
+
+  if (road) {
+    const roadPaths = road.querySelectorAll(".hire-road-svg path");
+    const roadSvg = road.querySelector(".hire-road-svg");
+    const roadHead = road.querySelector(".hire-road-head");
+    const roadSteps = [...road.querySelectorAll(".hire-step")];
+
+    /** A path through the points, with rounded corners where it turns. */
+    const roundedPath = (points) => {
+      let d = `M ${points[0][0]} ${points[0][1]}`;
+      for (let i = 1; i < points.length - 1; i += 1) {
+        const [ax, ay] = points[i - 1];
+        const [bx, by] = points[i];
+        const [cx, cy] = points[i + 1];
+        const inLength = Math.hypot(bx - ax, by - ay);
+        const outLength = Math.hypot(cx - bx, cy - by);
+        const r = Math.min(ROAD_RADIUS, inLength / 2, outLength / 2);
+        if (r < 1) {
+          d += ` L ${bx} ${by}`;
+          continue;
+        }
+        const startX = bx - ((bx - ax) / inLength) * r;
+        const startY = by - ((by - ay) / inLength) * r;
+        const endX = bx + ((cx - bx) / outLength) * r;
+        const endY = by + ((cy - by) / outLength) * r;
+        d += ` L ${startX} ${startY} Q ${bx} ${by} ${endX} ${endY}`;
+      }
+      const [lx, ly] = points[points.length - 1];
+      return `${d} L ${lx} ${ly}`;
+    };
+
+    const layoutRoad = () => {
+      const box = road.getBoundingClientRect();
+      if (box.width === 0) return;
+
+      const centres = roadSteps.map((step) => {
+        const r = step.querySelector(".hire-step-number").getBoundingClientRect();
+        return [r.left - box.left + r.width / 2, r.top - box.top + r.height / 2];
+      });
+
+      // Two rows: after 02 the road runs on to the right edge, turns down, and comes back to 03.
+      const twoRows = centres.length === 4 && centres[1][0] - centres[0][0] > 1;
+      const turnX = box.width - 20;
+      const route = twoRows
+        ? [centres[0], centres[1], [turnX, centres[1][1]], [turnX, centres[2][1]], centres[2], centres[3]]
+        : centres;
+      const stepPoints = twoRows ? [0, 1, 4, 5] : centres.map((_, index) => index);
+
+      const d = roundedPath(route);
+      roadSvg.setAttribute("viewBox", `0 0 ${box.width} ${box.height}`);
+      roadPaths.forEach((path) => path.setAttribute("d", d));
+      const length = roadPaths[0].getTotalLength();
+      road.style.setProperty("--road-length", String(length));
+      if (roadHead) roadHead.style.offsetPath = `path("${d}")`;
+
+      // Each step appears when the road reaches it (corners counted as straight: close enough).
+      let travelled = 0;
+      const distances = route.map((point, index) => {
+        if (index > 0) travelled += Math.hypot(point[0] - route[index - 1][0], point[1] - route[index - 1][1]);
+        return travelled;
+      });
+      roadSteps.forEach((step, index) => {
+        const delay = (distances[stepPoints[index]] / travelled) * ROAD_DRAW_MS;
+        step.style.setProperty("--step-delay", `${Math.round(delay)}ms`);
+      });
+    };
+
+    road.style.setProperty("--road-ms", `${ROAD_DRAW_MS}ms`);
+    layoutRoad();
+    if ("ResizeObserver" in window) new ResizeObserver(layoutRoad).observe(road);
+    // The font swapping in moves the numbers.
+    document.fonts?.ready.then(layoutRoad);
+
+    if ("IntersectionObserver" in window && !reducedMotion.matches) {
+      road.classList.add("is-pending");
+      const roadObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          roadObserver.disconnect();
+          layoutRoad();
+          road.classList.add("is-drawn");
+        },
+        { threshold: 0.35 },
+      );
+      roadObserver.observe(road);
+    } else {
+      road.classList.add("is-drawn", "no-motion");
     }
   }
 

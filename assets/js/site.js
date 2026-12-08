@@ -1018,16 +1018,21 @@
   /** How far the page scrolls before the back-to-top button appears. */
   const BACK_TO_TOP_OFFSET = 600;
 
+  /** How far the page scrolls before the header turns into a floating pill. */
+  const HEADER_PILL_OFFSET = 24;
+
   const backToTop = document.querySelector("[data-back-to-top]");
   const progressBar = document.querySelector("[data-scroll-progress]");
+  const siteHeader = document.querySelector(".site-header");
 
-  if (backToTop || progressBar) {
+  if (backToTop || progressBar || siteHeader) {
     let ticking = false;
 
     const update = () => {
       ticking = false;
 
       if (backToTop) backToTop.dataset.visible = String(window.scrollY > BACK_TO_TOP_OFFSET);
+      if (siteHeader) siteHeader.classList.toggle("is-scrolled", window.scrollY > HEADER_PILL_OFFSET);
 
       if (progressBar) {
         const scrollable = root.scrollHeight - window.innerHeight;

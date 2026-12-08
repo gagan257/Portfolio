@@ -873,18 +873,91 @@ h3.inline-icon {
   box-shadow: 0 1px 0 var(--header-shadow);
 }
 
+/*
+ * The header is a full-width bar at the top of the page. Once the page scrolls
+ * (site.js adds .is-scrolled) the bar fades away and its contents settle into a
+ * floating glass pill. The header keeps one height throughout, so nothing below
+ * it moves.
+ */
 .site-header {
+  --pill-max: 68rem;
+  --pill-ease: 380ms var(--ease-out-quart);
   position: sticky;
   top: 0;
   z-index: 50;
+  height: var(--header-height);
+  transition:
+    background-color var(--pill-ease),
+    border-color var(--pill-ease),
+    box-shadow var(--pill-ease);
 }
 
 .site-header-inner {
+  position: relative;
+  isolation: isolate;
   display: flex;
+  height: 100%;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding-block: 0.875rem;
+  border-radius: 0;
+  transition:
+    max-width var(--pill-ease),
+    height var(--pill-ease),
+    margin var(--pill-ease),
+    padding var(--pill-ease),
+    border-radius var(--pill-ease);
+}
+
+/* The pill's glass is its own layer, faded in and out (more reliable than animating the colours) */
+.site-header-inner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(20px) saturate(170%);
+  -webkit-backdrop-filter: blur(20px) saturate(170%);
+  box-shadow: var(--glass-shadow), 0 12px 32px var(--shadow-far);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--pill-ease);
+}
+
+.site-header.is-scrolled {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-bottom-color: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-scrolled .site-header-inner {
+  max-width: min(var(--pill-max), 100% - 1.5rem);
+  height: calc(100% - 1.25rem);
+  margin-top: 0.75rem;
+  padding-inline: 1.25rem 0.375rem;
+  border-radius: 9999px;
+}
+
+.site-header.is-scrolled .site-header-inner::before {
+  opacity: 1;
+}
+
+/* A little tighter in the pill, so all eight links fit at laptop widths */
+.site-header.is-scrolled .site-nav {
+  margin-right: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .site-header-inner,
+  .site-header-inner::before,
+  .scroll-progress {
+    transition: none;
+  }
 }
 
 .brand {
@@ -893,24 +966,33 @@ h3.inline-icon {
   flex-direction: column;
 }
 
-.brand-eyebrow {
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--muted);
+/* The name alone: first name in the text colour, surname in the heading blue, and the accent dot from "Let's build." */
+.brand-name {
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: var(--foreground);
 }
 
-.brand-name {
-  font-size: 1.25rem;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: -0.025em;
+/* The smallest phones need the room for the menu and theme buttons */
+@media (max-width: 359px) {
+  .brand-name {
+    font-size: 1.125rem;
+  }
+}
+
+.brand-last {
   color: var(--heading);
   transition: color var(--duration-micro) ease-out;
 }
 
-.brand:hover .brand-name {
+.brand-dot {
+  color: var(--accent);
+}
+
+.brand:hover .brand-last {
   color: var(--foreground);
 }
 
@@ -987,10 +1069,23 @@ h3.inline-icon {
   position: absolute;
   inset: auto 0 -1px;
   height: 2px;
+  transition:
+    left var(--pill-ease),
+    right var(--pill-ease),
+    bottom var(--pill-ease);
   background: linear-gradient(90deg, var(--heading) 0%, var(--accent) 100%);
   transform: scaleX(0);
   transform-origin: 0 50%;
   pointer-events: none;
+}
+
+/* In the pill it runs along the pill's lower edge, clear of the rounded ends */
+.site-header.is-scrolled .scroll-progress {
+  --pill-inset: calc((100% - min(var(--pill-max), 100% - 1.5rem)) / 2 + 1.75rem);
+  left: var(--pill-inset);
+  right: var(--pill-inset);
+  bottom: calc(0.5rem + 3px);
+  border-radius: 9999px;
 }
 
 /* Mobile full-page menu */
@@ -4547,14 +4642,7 @@ html:not(.dark) .hire-step-number {
   padding-bottom: 2.5rem;
 }
 
-.closing-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .closing-title {
-  margin-top: 1.25rem;
   font-size: clamp(3.5rem, 13vw, 8.5rem);
   font-weight: 700;
   line-height: 0.95;

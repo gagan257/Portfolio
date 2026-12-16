@@ -41,7 +41,7 @@
           "name": "Psych-GPT | AI Clinical Interview Assistant | Gagan Arora",
           "description": "How Psych-GPT, an AI clinical interview assistant, was built.",
           "inLanguage": "en",
-          "dateModified": "2026-10-14",
+          "dateModified": "2026-12-16",
           "isPartOf": { "@id": "https://gagandev.in/#website" },
           "author": { "@id": "https://gagandev.in/#person" },
           "primaryImageOfPage": "https://gagandev.in/assets/images/og-card.jpg"
@@ -68,10 +68,8 @@
     (function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t === "light") { d.classList.remove("dark"); d.style.colorScheme = "light"; document.querySelector('meta[name="theme-color"]').content = "#ffffff" } } catch (e) { } try { if (sessionStorage.getItem("hero-seen")) d.classList.add("hero-seen") } catch (e) { } document.addEventListener("touchstart", function () { }, { passive: true }) })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" />
+  <!-- The one font, served from this site (one file covers every weight), fetched early so text doesn't reflow -->
+  <link rel="preload" href="../../assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../assets/css/site.css" />
 
   <script src="../../assets/js/site.js" defer></script>

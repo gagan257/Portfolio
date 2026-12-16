@@ -41,7 +41,7 @@
           "name": "Prem Packaging Store | E-commerce Platform | Gagan Arora",
           "description": "How store.prempackaging.com, a full-stack e-commerce platform and custom CMS, was built.",
           "inLanguage": "en",
-          "dateModified": "2026-10-14",
+          "dateModified": "2026-12-16",
           "isPartOf": { "@id": "https://gagandev.in/#website" },
           "author": { "@id": "https://gagandev.in/#person" },
           "primaryImageOfPage": "https://gagandev.in/assets/images/projects/prem-packaging-store/home.jpg"
@@ -68,10 +68,8 @@
     (function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t === "light") { d.classList.remove("dark"); d.style.colorScheme = "light"; document.querySelector('meta[name="theme-color"]').content = "#ffffff" } } catch (e) { } try { if (sessionStorage.getItem("hero-seen")) d.classList.add("hero-seen") } catch (e) { } document.addEventListener("touchstart", function () { }, { passive: true }) })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" />
+  <!-- The one font, served from this site (one file covers every weight), fetched early so text doesn't reflow -->
+  <link rel="preload" href="../../assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../assets/css/site.css" />
 
   <script src="../../assets/js/site.js" defer></script>
@@ -347,7 +345,7 @@
               <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
               <span class="browser-url">store.prempackaging.com</span>
             </div>
-            <img src="../../assets/images/projects/prem-packaging-store/home.jpg"
+            <img src="../../assets/images/projects/prem-packaging-store/home.webp"
               alt="Home page of store.prempackaging.com, with category navigation, search, cart and wishlist"
               width="1280" height="800" fetchpriority="high" />
           </div>
@@ -387,7 +385,7 @@
 
           <figure class="shot shot-device">
             <div class="device-frame">
-              <img src="../../assets/images/projects/prem-packaging-store/mobile.jpg"
+              <img src="../../assets/images/projects/prem-packaging-store/mobile.webp"
                 alt="The store's home page on a phone" width="780" height="1688" loading="lazy" />
             </div>
             <figcaption class="shot-caption">The same page on a phone.</figcaption>
@@ -1101,7 +1099,7 @@
                 <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
                 <span class="browser-url">store.prempackaging.com/corrugated-boxes</span>
               </div>
-              <img src="../../assets/images/projects/prem-packaging-store/catalog.jpg"
+              <img src="../../assets/images/projects/prem-packaging-store/catalog.webp"
                 alt="Corrugated boxes category: 20 of 55 results, a size filter in inches or millimetres, and product cards with prices and discounts"
                 width="1280" height="800" loading="lazy" />
             </div>
@@ -1116,7 +1114,7 @@
                 <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
                 <span class="browser-url">store.prempackaging.com/flipkart-corrugated-box-d2</span>
               </div>
-              <img src="../../assets/images/projects/prem-packaging-store/product.jpg"
+              <img src="../../assets/images/projects/prem-packaging-store/product.webp"
                 alt="Product page for a corrugated box, with price, pack size, stock status, quantity, add to cart and wishlist"
                 width="1280" height="800" loading="lazy" />
             </div>
@@ -1131,7 +1129,7 @@
                 <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
                 <span class="browser-url">store.prempackaging.com/custom-packaging</span>
               </div>
-              <img src="../../assets/images/projects/prem-packaging-store/custom-order.jpg"
+              <img src="../../assets/images/projects/prem-packaging-store/custom-order.webp"
                 alt="Custom packaging enquiry form asking for company, product category, minimum order quantity and contact details"
                 width="1280" height="800" loading="lazy" />
             </div>

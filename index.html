@@ -12,7 +12,7 @@
   -->
   <title>Gagan Arora | Full Stack Software Engineer in Noida, India</title>
   <meta name="description"
-    content="Gagan Arora is a Full Stack Software Engineer in Noida, India with 3+ years building AI-powered, real-time and cloud apps with Node.js, Next.js and AWS." />
+    content="Gagan Arora, Full Stack Software Engineer in Noida, India. 3+ years building AI, real-time and cloud apps. Open to freelance, contract and full-time work." />
   <meta name="author" content="Gagan Arora" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://gagandev.in/" />
@@ -26,7 +26,7 @@
   <meta property="og:site_name" content="Gagan Arora" />
   <meta property="og:title" content="Gagan Arora | Full Stack Software Engineer" />
   <meta property="og:description"
-    content="3+ years building AI-powered, real-time and cloud applications. Projects, experience, mobile apps and CV." />
+    content="3+ years building AI-powered, real-time and cloud applications. Open to freelance, contract and full-time work." />
   <meta property="og:image" content="https://gagandev.in/assets/images/og-card.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
@@ -37,7 +37,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Gagan Arora | Full Stack Software Engineer" />
   <meta name="twitter:description"
-    content="3+ years building AI-powered, real-time and cloud applications. Projects, experience, mobile apps and CV." />
+    content="3+ years building AI-powered, real-time and cloud applications. Open to freelance, contract and full-time work." />
   <meta name="twitter:image" content="https://gagandev.in/assets/images/og-card.jpg" />
   <meta name="twitter:image:alt" content="Gagan Arora, Full Stack Software Engineer" />
 
@@ -65,7 +65,7 @@
           "url": "https://gagandev.in/",
           "name": "Gagan Arora | Full Stack Software Engineer in Noida, India",
           "inLanguage": "en",
-          "dateModified": "2026-12-08",
+          "dateModified": "2026-12-16",
           "isPartOf": { "@id": "https://gagandev.in/#website" },
           "about": { "@id": "https://gagandev.in/#person" },
           "mainEntity": { "@id": "https://gagandev.in/#person" }
@@ -94,7 +94,7 @@
           },
           "knowsAbout": [
             "Full stack web development", "Node.js", "Express.js", "React", "Next.js", "TypeScript",
-            "Retrieval-augmented generation", "Large language models", "Vector search", "MongoDB", "MySQL",
+            "Retrieval-augmented generation", "Large language models", "AI agents", "Vector search", "MongoDB", "MySQL",
             "Amazon Web Services", "Microsoft Azure", "Stripe", "Android app development"
           ],
           "sameAs": [
@@ -125,10 +125,8 @@
     (function () { var d = document.documentElement; d.classList.add("js"); try { var t = localStorage.getItem("theme"); if (t === "light") { d.classList.remove("dark"); d.style.colorScheme = "light"; document.querySelector('meta[name="theme-color"]').content = "#ffffff" } } catch (e) { } try { if (sessionStorage.getItem("hero-seen")) d.classList.add("hero-seen") } catch (e) { } document.addEventListener("touchstart", function () { }, { passive: true }) })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&display=swap" />
+  <!-- The one font, served from this site (one file covers every weight), fetched early so text doesn't reflow -->
+  <link rel="preload" href="assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/site.css" />
 
   <script src="assets/js/site.js" defer></script>
@@ -514,8 +512,9 @@
         <!-- Banner photo, with the current role hanging from its lower edge -->
         <figure class="hero-media hero-reveal" style="--i: 2">
           <div class="hero-photo">
-            <img src="assets/images/banner.jpg" alt="Gagan Arora, Full Stack Software Engineer, in Noida"
-              width="955" height="931" fetchpriority="high" />
+            <img src="assets/images/banner.webp" srcset="assets/images/banner-640.webp 640w, assets/images/banner.webp 955w"
+              sizes="(min-width: 900px) 31rem, (min-width: 640px) 23rem, 17rem"
+              alt="Gagan Arora, Full Stack Software Engineer, in Noida" width="955" height="931" fetchpriority="high" />
           </div>
           <figcaption class="hero-badge glass-panel">
             <span class="status-dot" aria-hidden="true"></span>
@@ -536,7 +535,7 @@
             <div class="glass-surface" aria-hidden="true"></div>
             <div class="profile-panel-body">
               <div class="profile-photo app-icon">
-                <img src="assets/images/self_img_445.jpg" alt="Portrait of Gagan Arora" width="445" height="490"
+                <img src="assets/images/self_img_445.webp" alt="Portrait of Gagan Arora" width="445" height="490"
                   loading="lazy" />
               </div>
               <div class="profile-details">
@@ -1727,13 +1726,13 @@
                       loading="lazy" />
                   </div>
                   <div class="phone-app" data-app-screen="enough">
-                    <img src="assets/images/apps/enough-screen.png" alt="" width="780" height="1688"
+                    <img src="assets/images/apps/enough-screen.webp" alt="" width="780" height="1688"
                       loading="lazy" />
                   </div>
                   <!-- The game is landscape, so a crop of it sits inside a portrait layout -->
                   <div class="phone-app phone-app-game" data-app-screen="sausage-toss">
                     <span class="app-icon phone-app-icon">
-                      <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288"
+                      <img src="assets/images/apps/sausage-toss.webp" alt="" width="288" height="288"
                         loading="lazy" />
                     </span>
                     <span class="phone-app-name">Sausage Toss</span>
@@ -1746,13 +1745,13 @@
 
               <!-- The app icons float in front of the phone, each at its own depth -->
               <span class="app-icon float-icon float-icon-1 is-active" data-app-float="bounce-escape">
-                <img src="assets/images/apps/bounce-escape.png" alt="" width="288" height="288" loading="lazy" />
+                <img src="assets/images/apps/bounce-escape.webp" alt="" width="288" height="288" loading="lazy" />
               </span>
               <span class="app-icon float-icon float-icon-2" data-app-float="enough">
-                <img src="assets/images/apps/enough.png" alt="" width="288" height="288" loading="lazy" />
+                <img src="assets/images/apps/enough.webp" alt="" width="288" height="288" loading="lazy" />
               </span>
               <span class="app-icon float-icon float-icon-3" data-app-float="sausage-toss">
-                <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288" loading="lazy" />
+                <img src="assets/images/apps/sausage-toss.webp" alt="" width="288" height="288" loading="lazy" />
               </span>
             </div>
             <span class="phone-shadow"></span>
@@ -1763,21 +1762,21 @@
               <button type="button" class="app-tab" role="tab" id="app-tab-bounce-escape"
                 aria-controls="app-bounce-escape" aria-selected="true" data-app-tab="bounce-escape">
                 <span class="app-icon app-tab-icon">
-                  <img src="assets/images/apps/bounce-escape.png" alt="" width="288" height="288" loading="lazy" />
+                  <img src="assets/images/apps/bounce-escape.webp" alt="" width="288" height="288" loading="lazy" />
                 </span>
                 Bounce Escape
               </button>
               <button type="button" class="app-tab" role="tab" id="app-tab-enough" aria-controls="app-enough"
                 aria-selected="false" tabindex="-1" data-app-tab="enough">
                 <span class="app-icon app-tab-icon">
-                  <img src="assets/images/apps/enough.png" alt="" width="288" height="288" loading="lazy" />
+                  <img src="assets/images/apps/enough.webp" alt="" width="288" height="288" loading="lazy" />
                 </span>
                 Enough
               </button>
               <button type="button" class="app-tab" role="tab" id="app-tab-sausage-toss"
                 aria-controls="app-sausage-toss" aria-selected="false" tabindex="-1" data-app-tab="sausage-toss">
                 <span class="app-icon app-tab-icon">
-                  <img src="assets/images/apps/sausage-toss.png" alt="" width="288" height="288" loading="lazy" />
+                  <img src="assets/images/apps/sausage-toss.webp" alt="" width="288" height="288" loading="lazy" />
                 </span>
                 Sausage Toss
               </button>
@@ -1788,7 +1787,7 @@
                 <div class="glass-shine" aria-hidden="true"></div>
                 <div class="app-card-body">
                   <div class="app-icon app-tile">
-                    <img src="assets/images/apps/bounce-escape.png" alt="Bounce Escape icon" width="288"
+                    <img src="assets/images/apps/bounce-escape.webp" alt="Bounce Escape icon" width="288"
                       height="288" loading="lazy" />
                   </div>
                   <p class="eyebrow eyebrow-sm">Physics puzzle game</p>
@@ -1818,7 +1817,7 @@
                 <div class="glass-shine" aria-hidden="true"></div>
                 <div class="app-card-body">
                   <div class="app-icon app-tile">
-                    <img src="assets/images/apps/enough.png" alt="Enough icon" width="288" height="288"
+                    <img src="assets/images/apps/enough.webp" alt="Enough icon" width="288" height="288"
                       loading="lazy" />
                   </div>
                   <p class="eyebrow eyebrow-sm">Screen-time limits</p>
@@ -1848,7 +1847,7 @@
                 <div class="glass-shine" aria-hidden="true"></div>
                 <div class="app-card-body">
                   <div class="app-icon app-tile">
-                    <img src="assets/images/apps/sausage-toss.png" alt="Sausage Toss icon" width="288" height="288"
+                    <img src="assets/images/apps/sausage-toss.webp" alt="Sausage Toss icon" width="288" height="288"
                       loading="lazy" />
                   </div>
                   <p class="eyebrow eyebrow-sm">Physics game</p>

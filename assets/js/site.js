@@ -715,12 +715,17 @@
 
     document.querySelectorAll(".section-title").forEach(splitWords);
 
-    document.querySelectorAll(REVEAL_SELECTOR).forEach((element) => {
-      // Leave alone what is hidden, the app cards (the showcase shows one at a
-      // time) and what is already on screen.
-      if (element.closest("[hidden], .app-panels")) return;
-      if (element.getBoundingClientRect().top < window.innerHeight) return;
-
+    // Leave alone what is hidden, the app cards (the showcase shows one at a
+    // time) and what is already on screen. Every position is read before any
+    // class is added: alternating the two makes the browser recalculate styles
+    // for each element, which is slow on phones.
+    const viewportHeight = window.innerHeight;
+    const toReveal = [...document.querySelectorAll(REVEAL_SELECTOR)].filter(
+      (element) =>
+        !element.closest("[hidden], .app-panels") &&
+        element.getBoundingClientRect().top >= viewportHeight,
+    );
+    toReveal.forEach((element) => {
       element.classList.add("reveal");
       revealObserver.observe(element);
     });

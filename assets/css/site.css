@@ -1493,13 +1493,16 @@ html.hero-seen .hero-highlight {
   animation: none;
 }
 
+/*
+ * A rise only, no fade: the hero photo and name are the page's largest content,
+ * and Google's loading score (LCP) only counts them once they are visible, so
+ * starting them transparent would delay it on every first visit.
+ */
 @keyframes hero-reveal {
   from {
-    opacity: 0;
     transform: translateY(12px);
   }
   to {
-    opacity: 1;
     transform: translateY(0);
   }
 }
@@ -3633,8 +3636,13 @@ html:not(.js) .more-tabs {
 .reveal {
   opacity: 0;
   translate: 0 24px;
-  /* A light blur that comes into focus as it rises */
-  filter: blur(6px);
+}
+
+/* A light blur that comes into focus as it rises, where there is a large screen and a mouse (it is costly for phone graphics) */
+@media (min-width: 1024px) and (hover: hover) {
+  .reveal {
+    filter: blur(6px);
+  }
 }
 
 .reveal.is-revealed {

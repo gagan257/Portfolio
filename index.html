@@ -128,6 +128,9 @@
   <!-- The one font, served from this site (one file covers every weight), fetched early so text doesn't reflow -->
   <link rel="preload" href="assets/fonts/josefin-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/css/site.css" />
+  <!-- Netlify adds Google's reCAPTCHA to the contact form as a blocking script; connecting early shortens the wait -->
+  <link rel="preconnect" href="https://www.google.com" />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
 
   <script src="assets/js/site.js" defer></script>
 </head>

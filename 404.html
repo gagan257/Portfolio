@@ -171,7 +171,7 @@
           <a href="/#about">About</a>
           <a href="/#skills">Skills</a>
           <a href="/#experience">Experience</a>
-          <a href="/#projects" aria-current="true">Projects</a>
+          <a href="/#projects">Projects</a>
           <a href="/#apps">Apps</a>
           <a href="/#education">Education</a>
           <a href="/#hire">Hire Me</a>
@@ -299,23 +299,60 @@
 
   <main>
     <section class="section not-found">
-      <div class="container">
-        <p class="eyebrow">Error 404</p>
-        <h1 class="not-found-title">Page not found<span class="closing-dot" aria-hidden="true">.</span></h1>
-        <p class="section-lead">
-          <strong>This page doesn't exist.</strong> It may have moved, or the link may have a typo.
-        </p>
-        <div class="closing-actions">
-          <a href="/" class="btn-primary">
-            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left" /></svg>
-            Back to home
-          </a>
-          <a href="/#projects" class="btn-ghost">See projects</a>
-          <a href="/#contact" class="btn-ghost">
-            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail" /></svg>
-            Contact
-          </a>
+      <div class="container not-found-grid">
+        <div class="not-found-copy">
+          <p class="eyebrow">Error 404</p>
+          <h1 class="not-found-title">Page not found<span class="closing-dot" aria-hidden="true">.</span></h1>
+          <p class="section-lead">
+            <strong>This road doesn't go anywhere.</strong> The page may have moved, or the link may have a typo.
+          </p>
+          <div class="closing-actions">
+            <a href="/" class="btn-primary">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-left" /></svg>
+              Back to home
+            </a>
+            <a href="/#hire" class="btn-ghost">Hire me</a>
+            <a href="/#contact" class="btn-ghost">
+              <svg class="icon icon-sm" aria-hidden="true"><use href="#i-mail" /></svg>
+              Contact
+            </a>
+          </div>
+          <div class="not-found-links">
+            <p class="eyebrow eyebrow-sm">Or read a case study</p>
+            <ul>
+              <li><a href="/projects/psych-gpt/" class="bento-link group">Psych-GPT <svg class="icon icon-sm chevron-nudge" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+              <li><a href="/projects/nabtt/" class="bento-link group">NABTT <svg class="icon icon-sm chevron-nudge" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+              <li><a href="/projects/prem-packaging-store/" class="bento-link group">Prem Packaging Store <svg class="icon icon-sm chevron-nudge" aria-hidden="true"><use href="#i-chevron-right" /></svg></a></li>
+            </ul>
+          </div>
         </div>
+
+        <!--
+          Decorative: a road like the one in "How it works", ending at a dead end
+          under a 404 sign. The lane keeps moving and a light runs the road, stops
+          at the barrier, fades and starts again. Still for reduced motion.
+        -->
+        <svg class="lost-road" viewBox="0 0 480 320" aria-hidden="true" focusable="false">
+          <path id="lost-road-path" class="lost-road-track" d="M 30 280 C 140 280 150 190 240 190 S 330 95 405 95" />
+          <path class="lost-road-lane" d="M 30 280 C 140 280 150 190 240 190 S 330 95 405 95" />
+          <g class="lost-road-sign">
+            <line x1="376" y1="58" x2="376" y2="98" />
+            <rect x="322" y="10" width="108" height="50" rx="12" />
+            <text x="376" y="45" text-anchor="middle">404</text>
+          </g>
+          <g class="lost-road-barrier">
+            <line x1="420" y1="70" x2="420" y2="126" />
+            <line x1="446" y1="70" x2="446" y2="126" />
+            <rect x="410" y="78" width="46" height="14" rx="4" />
+            <rect x="410" y="100" width="46" height="14" rx="4" />
+          </g>
+          <circle class="lost-road-light" r="8" cx="0" cy="0">
+            <animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;0.97;0.97" keyTimes="0;0.78;1" calcMode="linear">
+              <mpath href="#lost-road-path" />
+            </animateMotion>
+            <animate attributeName="opacity" dur="4.4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.06;0.8;0.95;1" />
+          </circle>
+        </svg>
       </div>
     </section>
   </main>

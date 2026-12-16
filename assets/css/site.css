@@ -4241,6 +4241,16 @@ a.contact-option:active {
   display: none;
 }
 
+/*
+ * Google's widget page is light-mode. When a frame's colour scheme differs from
+ * the page around it, the browser paints the frame white behind its content,
+ * which shows as a white edge around the dark widget. Matching the frame's
+ * scheme keeps it transparent.
+ */
+.form-captcha iframe {
+  color-scheme: light;
+}
+
 /* The privacy line, then the button: stacked on a phone, side by side with more room */
 .form-footer {
   display: flex;

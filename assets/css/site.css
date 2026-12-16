@@ -4317,32 +4317,31 @@ a.contact-option:active {
   color: var(--muted);
 }
 
-.hire-price-from,
 .hire-price-unit {
   font-size: 0.9375rem;
   font-weight: 600;
 }
 
-/* "Fixed price" reads as the first of the two options, a step below the hourly figure */
-.hire-price-alt {
+/* The ways to work together, in place of a price, at the size of the "3+" beside it */
+.hire-modes {
+  gap: 0.25rem 0.625rem;
   font-size: 1.625rem;
   font-weight: 700;
-  line-height: 1;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--foreground);
 }
 
-.hire-price-rate {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  white-space: nowrap;
+.hire-modes-dot {
+  color: var(--accent);
 }
 
-.hire-price-or {
-  padding-right: 0.25rem;
-  font-size: 0.9375rem;
-  font-style: italic;
+/* Two lines at most on a phone */
+@media (max-width: 639px) {
+  .hire-modes {
+    gap: 0.125rem 0.5rem;
+    font-size: 1.3125rem;
+  }
 }
 
 .hire-price-amount {

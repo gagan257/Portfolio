@@ -656,8 +656,39 @@
   const REVEAL_STAGGER_MS = 70;
   const REVEAL_STAGGER_MAX = 5;
 
-  /** The `.reveal.is-revealed` transition in site.css, after the longest stagger. */
-  const REVEAL_SETTLE_MS = 480 + REVEAL_STAGGER_MS * REVEAL_STAGGER_MAX + 50;
+  /**
+   * The `.reveal.is-revealed` transition in site.css, after the longest stagger,
+   * with time for the title words and check marks that follow it.
+   */
+  const REVEAL_SETTLE_MS = 640 + REVEAL_STAGGER_MS * REVEAL_STAGGER_MAX + 1100;
+
+  /** Wraps each word of an element's text in spans, so the words can rise in turn. */
+  const splitWords = (element) => {
+    const textNodes = [...element.childNodes].filter(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
+    );
+    let index = 0;
+    textNodes.forEach((node) => {
+      // One wrapper, so a flex heading treats the words as one item and keeps their spaces.
+      const wrapper = document.createElement("span");
+      wrapper.className = "title-text";
+      node.textContent
+        .trim()
+        .split(/\s+/)
+        .forEach((word, position) => {
+          if (position > 0) wrapper.append(" ");
+          const outer = document.createElement("span");
+          const inner = document.createElement("span");
+          outer.className = "title-word";
+          inner.textContent = word;
+          inner.style.setProperty("--w", String(index));
+          index += 1;
+          outer.append(inner);
+          wrapper.append(outer);
+        });
+      node.replaceWith(wrapper);
+    });
+  };
 
   if ("IntersectionObserver" in window && !reducedMotion.matches) {
     const revealObserver = new IntersectionObserver(
@@ -681,6 +712,8 @@
       },
       { rootMargin: "0px 0px -6% 0px", threshold: 0.05 },
     );
+
+    document.querySelectorAll(".section-title").forEach(splitWords);
 
     document.querySelectorAll(REVEAL_SELECTOR).forEach((element) => {
       // Leave alone what is hidden, the app cards (the showcase shows one at a
@@ -711,6 +744,51 @@
         { threshold: 0.15 },
       );
       chipObserver.observe(skillList);
+    }
+  }
+
+  /* ------------------------------------------------- Footer: Let's build */
+
+  const closingTitle = document.querySelector(".closing-title");
+
+  if (closingTitle && "IntersectionObserver" in window && !reducedMotion.matches) {
+    const textNode = [...closingTitle.childNodes].find(
+      (node) => node.nodeType === Node.TEXT_NODE && node.textContent.trim(),
+    );
+
+    if (textNode) {
+      const text = textNode.textContent;
+      // Screen readers get the words whole; the letters are only for show.
+      const spoken = document.createElement("span");
+      spoken.className = "visually-hidden";
+      spoken.textContent = text;
+      const letters = document.createElement("span");
+      letters.className = "closing-letters";
+      letters.setAttribute("aria-hidden", "true");
+      [...text].forEach((char, index) => {
+        if (char === " ") {
+          letters.append(" ");
+          return;
+        }
+        const span = document.createElement("span");
+        span.className = "closing-char";
+        span.textContent = char;
+        span.style.setProperty("--c", String(index));
+        letters.append(span);
+      });
+      textNode.replaceWith(spoken, letters);
+      closingTitle.style.setProperty("--chars", String(text.length));
+      closingTitle.classList.add("is-pending");
+
+      const closingObserver = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          closingObserver.disconnect();
+          closingTitle.classList.replace("is-pending", "is-in");
+        },
+        { threshold: 0.5 },
+      );
+      closingObserver.observe(closingTitle);
     }
   }
 

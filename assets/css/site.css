@@ -3618,15 +3618,91 @@ html:not(.js) .more-tabs {
  */
 .reveal {
   opacity: 0;
-  translate: 0 14px;
+  translate: 0 24px;
+  /* A light blur that comes into focus as it rises */
+  filter: blur(6px);
 }
 
 .reveal.is-revealed {
   opacity: 1;
   translate: none;
+  filter: none;
   transition:
-    opacity 480ms var(--ease-out-quart) var(--reveal-delay, 0ms),
-    translate 480ms var(--ease-out-quart) var(--reveal-delay, 0ms);
+    opacity 640ms var(--ease-out-quart) var(--reveal-delay, 0ms),
+    translate 640ms var(--ease-out-quart) var(--reveal-delay, 0ms),
+    filter 640ms var(--ease-out-quart) var(--reveal-delay, 0ms);
+}
+
+/*
+ * Section titles: the script wraps each word, and the words slide up from
+ * behind a clipped edge one after another as the heading arrives.
+ */
+.title-text {
+  min-width: 0;
+}
+
+.title-word {
+  display: inline-block;
+  overflow: clip;
+  /* Room for descenders inside the clip */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+  vertical-align: bottom;
+}
+
+.title-word > span {
+  display: inline-block;
+}
+
+/* How far below the clip each word or letter waits; tall letters need more than their own height */
+.title-word > span,
+.closing-char {
+  --rise: 120%;
+}
+
+.closing-char {
+  --rise: 140%;
+}
+
+.reveal .title-word > span {
+  translate: 0 var(--rise);
+}
+
+.reveal.is-revealed .title-word > span {
+  animation: rise-from-clip 760ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 120ms + var(--w, 0) * 70ms);
+}
+
+@keyframes rise-from-clip {
+  from {
+    translate: 0 var(--rise, 120%);
+  }
+
+  to {
+    translate: none;
+  }
+}
+
+/* Hire cards: each check mark draws itself, one item after another */
+.reveal .check-list .icon {
+  stroke-dasharray: 30;
+  stroke-dashoffset: 30;
+}
+
+.reveal.is-revealed .check-list .icon {
+  animation: draw-check 520ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--reveal-delay, 0ms) + 300ms + var(--i, 0) * 90ms);
+}
+
+.check-list li:nth-child(2) { --i: 1; }
+.check-list li:nth-child(3) { --i: 2; }
+.check-list li:nth-child(4) { --i: 3; }
+.check-list li:nth-child(5) { --i: 4; }
+
+@keyframes draw-check {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* A printout (or "Save as PDF") includes sections that were never scrolled to */
@@ -4647,6 +4723,52 @@ html:not(.dark) .hire-step-number {
   line-height: 0.95;
   letter-spacing: -0.04em;
   color: var(--heading);
+}
+
+/* The letters rise one after another, then the dot drops into place (the script splits the text) */
+.closing-letters {
+  display: inline-block;
+  overflow: clip;
+  padding-block: 0.06em;
+  margin-block: -0.06em;
+  vertical-align: bottom;
+}
+
+.closing-char {
+  display: inline-block;
+}
+
+.closing-dot {
+  display: inline-block;
+}
+
+.closing-title.is-pending .closing-char {
+  translate: 0 var(--rise);
+}
+
+.closing-title.is-pending .closing-dot {
+  scale: 0;
+}
+
+.closing-title.is-in .closing-char {
+  animation: rise-from-clip 820ms var(--ease-out-quart) both;
+  animation-delay: calc(var(--c, 0) * 38ms);
+}
+
+.closing-title.is-in .closing-dot {
+  transform-origin: 50% 80%;
+  animation: dot-drop 620ms var(--ease-spring) both;
+  animation-delay: calc(var(--chars, 10) * 38ms + 220ms);
+}
+
+@keyframes dot-drop {
+  from {
+    scale: 0;
+  }
+
+  to {
+    scale: 1;
+  }
 }
 
 .closing-dot {
